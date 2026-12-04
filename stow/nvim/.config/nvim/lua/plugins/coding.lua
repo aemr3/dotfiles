@@ -112,6 +112,14 @@ return {
           },
         },
         picker = "telescope",
+        tools = {
+          antigravity = {
+            cmd = { "agy" },
+            is_proc = "\\<agy\\>",
+            url = "https://antigravity.google",
+            continue = { "--continue" },
+          },
+        },
       },
     },
     keys = {

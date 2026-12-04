@@ -29,6 +29,16 @@ return {
     },
   },
   {
+    "nikth0/lazyk9s.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+    },
+    cmd = "LazyK9s",
+    keys = {
+      { "<leader>lk", "<cmd>LazyK9s<cr>", desc = "LazyK9s" },
+    },
+  },
+  {
     "kdheepak/lazygit.nvim",
     dependencies = {
       "nvim-lua/plenary.nvim",

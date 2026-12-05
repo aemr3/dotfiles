@@ -112,6 +112,9 @@ configure_trackpad() {
   defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
   defaults write com.apple.AppleMultitouchTrackpad TrackpadThreeFingerVertSwipeGesture -int 2
   defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad TrackpadThreeFingerVertSwipeGesture -int 2
+  defaults write com.apple.AppleMultitouchTrackpad ActuationStrength -int 0
+  defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad ActuationStrength -int 0
+  /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 }
 
 configure_keyboard() {

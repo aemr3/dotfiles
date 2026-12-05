@@ -51,45 +51,51 @@ install_brew_packages() {
   fi
 }
 
+run_nvm() {
+  NVM_DIR="$HOME/.nvm" bash -c '. "$1"; shift; nvm "$@"' _ "$(brew --prefix nvm)/nvm.sh" "$@"
+}
+
 install_languages() {
-  info "Installing Node.js LTS..."
   mkdir -p "$HOME/.nvm"
-  # nvm.sh is not errexit-safe, so it runs in a child shell without this script's options.
-  local node_bin
-  node_bin=$(NVM_DIR="$HOME/.nvm" bash -c '
-    . "$1/nvm.sh"
-    nvm install --lts >&2
-    nvm alias default "lts/*" >&2
-    dirname "$(nvm which default)"
-  ' _ "$(brew --prefix nvm)")
-  export PATH="$node_bin:$PATH"
+  if [ -z "$(ls -A "$HOME/.nvm/versions/node" 2>/dev/null)" ]; then
+    info "Installing Node.js LTS..."
+    run_nvm install --lts
+    run_nvm alias default "$(run_nvm version 'lts/*')"
+  fi
+  export PATH="$(dirname "$(run_nvm which node)"):$PATH"
 
-  local python_version
-  python_version=$(pyenv latest -k 3)
-  info "Installing Python $python_version..."
-  pyenv install --skip-existing "$python_version"
-  pyenv global "$python_version"
+  if [ "$(pyenv global)" = "system" ]; then
+    local python_version
+    python_version=$(pyenv latest -k 3)
+    info "Installing Python $python_version..."
+    pyenv install --skip-existing "$python_version"
+    pyenv global "$python_version"
+  fi
 
-  local go_version
-  go_version=$(goenv install --list | grep -E '^\s*[0-9]+\.[0-9]+(\.[0-9]+)?\s*$' | tr -d ' ' | sort -V | tail -1)
-  info "Installing Go $go_version..."
-  goenv install --skip-existing "$go_version"
-  goenv global "$go_version"
+  if [ "$(goenv version-name)" = "system" ]; then
+    info "Installing Go..."
+    goenv use latest --global --yes
+  fi
 
-  local ruby_version
-  ruby_version=$(rbenv install --list-all | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
-  info "Installing Ruby $ruby_version..."
-  rbenv install --skip-existing "$ruby_version"
-  rbenv global "$ruby_version"
+  if [ "$(rbenv global)" = "system" ]; then
+    local ruby_version
+    ruby_version=$(rbenv install --list-all | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+    info "Installing Ruby $ruby_version..."
+    rbenv install --skip-existing "$ruby_version"
+    rbenv global "$ruby_version"
+  fi
 
-  info "Installing Terraform..."
-  tfenv install latest
-  tfenv use latest
+  if ! tfenv version-name &>/dev/null; then
+    info "Installing Terraform..."
+    tfenv install latest
+    tfenv use latest
+  fi
 
-  info "Installing Rust..."
   export PATH="$(brew --prefix rustup)/bin:$PATH"
-  rustup toolchain install stable
-  rustup default stable
+  if ! rustup default &>/dev/null; then
+    info "Installing Rust..."
+    rustup default stable
+  fi
 }
 
 install_agent_harnesses() {

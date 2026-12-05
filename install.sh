@@ -20,6 +20,7 @@ configure_finder
 configure_trackpad
 configure_keyboard
 stow_dotfiles
+install_languages
 install_agent_harnesses
 
 success "Installation complete."

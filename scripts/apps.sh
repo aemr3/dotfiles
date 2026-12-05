@@ -38,7 +38,7 @@ install_ohmyzsh() {
 }
 
 install_brew_packages() {
-  initial_packages="tmux neovim gh glab stow"
+  initial_packages="tmux neovim gh glab stow nvm pyenv goenv rbenv tfenv rustup"
   missing_packages=""
   for package in $initial_packages; do
     if ! brew list --formula "$package" &>/dev/null; then
@@ -49,6 +49,47 @@ install_brew_packages() {
     info "Installing brew packages..."
     brew install $missing_packages
   fi
+}
+
+install_languages() {
+  info "Installing Node.js LTS..."
+  mkdir -p "$HOME/.nvm"
+  # nvm.sh is not errexit-safe, so it runs in a child shell without this script's options.
+  local node_bin
+  node_bin=$(NVM_DIR="$HOME/.nvm" bash -c '
+    . "$1/nvm.sh"
+    nvm install --lts >&2
+    nvm alias default "lts/*" >&2
+    dirname "$(nvm which default)"
+  ' _ "$(brew --prefix nvm)")
+  export PATH="$node_bin:$PATH"
+
+  local python_version
+  python_version=$(pyenv latest -k 3)
+  info "Installing Python $python_version..."
+  pyenv install --skip-existing "$python_version"
+  pyenv global "$python_version"
+
+  local go_version
+  go_version=$(goenv install --list | grep -E '^\s*[0-9]+\.[0-9]+(\.[0-9]+)?\s*$' | tr -d ' ' | sort -V | tail -1)
+  info "Installing Go $go_version..."
+  goenv install --skip-existing "$go_version"
+  goenv global "$go_version"
+
+  local ruby_version
+  ruby_version=$(rbenv install --list-all | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+  info "Installing Ruby $ruby_version..."
+  rbenv install --skip-existing "$ruby_version"
+  rbenv global "$ruby_version"
+
+  info "Installing Terraform..."
+  tfenv install latest
+  tfenv use latest
+
+  info "Installing Rust..."
+  export PATH="$(brew --prefix rustup)/bin:$PATH"
+  rustup toolchain install stable
+  rustup default stable
 }
 
 install_agent_harnesses() {

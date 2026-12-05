@@ -49,10 +49,8 @@ if command -v rbenv &>/dev/null; then
   eval "$(rbenv init - --no-rehash zsh)"
 fi
 
-# Load cargo
-if [[ -d "$HOME/.cargo" ]]; then
-  source "$HOME/.cargo/env"
-fi
+# Load rustup and cargo
+export PATH="$HOMEBREW_PATH/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
 
 # Install tmux tpm
 if [ ! -d "$HOME/.config/tmux/plugins/tpm" ]; then

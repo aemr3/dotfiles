@@ -52,6 +52,7 @@ brew "lazydocker"
 brew "bun"
 brew "supabase"
 brew "kubetail"
+brew "gitleaks"
 
 if OS.mac?
   cask "font-monaspace"

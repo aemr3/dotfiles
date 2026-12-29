@@ -16,10 +16,10 @@
 "brew:wireguard-tools" = "latest"
 "brew:kubetail" = "latest"
 
-# Fonts (supported on macOS and Linux)
-"brew-cask:font-monaspace" = "latest"
-"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
-"brew-cask:font-fira-code-nerd-font" = "latest"
+# macOS fonts
+"brew-cask:font-monaspace" = { version = "latest", os = "macos" }
+"brew-cask:font-jetbrains-mono-nerd-font" = { version = "latest", os = "macos" }
+"brew-cask:font-fira-code-nerd-font" = { version = "latest", os = "macos" }
 
 # macOS formulae
 "brew:cocoapods" = { version = "latest", os = "macos" }

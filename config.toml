@@ -45,7 +45,6 @@ git-filter-repo = "latest"
 # Cloud, infra & Kubernetes CLIs
 awscli = "latest"
 eksctl = "latest"
-oci = "latest"
 kubectl = "latest"
 krew = "latest"
 k9s = "latest"

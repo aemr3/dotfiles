@@ -2,9 +2,6 @@
 dotfiles.root = "{{ mise_config_dir }}"
 idiomatic_version_file_enable_tools = ["node", "python", "go", "ruby", "terraform"]
 
-[bootstrap.user]
-login_shell = "{% if os() == 'macos' %}/bin/zsh{% else %}zsh{% endif %}"
-
 [tools]
 # Runtimes & package managers
 node = "lts"

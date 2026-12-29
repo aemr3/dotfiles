@@ -24,8 +24,8 @@ This will:
 1. Install Homebrew formulae, casks, fonts, and Mac App Store apps (`conf.d/packages.toml`).
 2. Configure Touch ID for `sudo` and macOS Dock/Finder/Trackpad/Keyboard preferences (`conf.d/macos.toml`).
 3. Clone Oh My Zsh, Powerlevel10k, zsh plugins, and tmux `tpm` (`conf.d/repos.toml`).
-4. Symlink dotfiles into `$HOME` (`conf.d/dotfiles.toml`).
-5. Set `zsh` as the login shell and install all language runtimes and CLI tools (`config.toml`).
+4. Symlink dotfiles into `$HOME` (`conf.d/dotfiles.toml`), including a `.bashrc` fallback that activates `mise` and hands off interactive login shells to `zsh`.
+5. Install all language runtimes and CLI tools (`config.toml`).
 6. Run post-bootstrap tasks for Dock apps, keyboard backlight dim timer, and coding agents (`tasks/`).
 
 Restart your terminal after bootstrap completes.
@@ -50,7 +50,7 @@ mise run agents
 
 ## Layout
 
-- `config.toml` — global settings, `[tools]`, `[bootstrap.user]`, and `[tasks.bootstrap]`
+- `config.toml` — global settings, `[tools]`, and `[tasks.bootstrap]`
 - `conf.d/dotfiles.toml` — `[dotfile_groups.home]` symlink mapping
 - `conf.d/packages.toml` — Homebrew formulae, casks, fonts, and Mac App Store apps
 - `conf.d/repos.toml` — Oh My Zsh, theme/plugins, and `tpm` repositories

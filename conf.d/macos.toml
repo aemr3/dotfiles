@@ -1,0 +1,34 @@
+# Enables Touch ID for sudo (including inside tmux popups; falls back to password over SSH/VNC)
+[bootstrap.files."/etc/pam.d/sudo_local"]
+os = "macos"
+owner = "root"
+mode = "0644"
+phase = "post-packages"
+content = """
+auth       optional     /opt/homebrew/lib/pam/pam_reattach.so
+auth       sufficient   pam_tid.so
+"""
+
+[bootstrap.settings.macos.dock]
+autohide = true
+tilesize = 46
+magnification = true
+largesize = 53
+
+[bootstrap.settings.macos.finder]
+preferred_view_style = "column"
+
+[bootstrap.settings.macos.keyboard]
+press_and_hold = false
+
+[bootstrap.settings.macos.trackpad]
+tap_to_click = true
+
+[bootstrap.settings.macos.defaults]
+"com.apple.dock" = { showAppExposeGestureEnabled = true }
+"com.apple.finder" = { NewWindowTarget = "PfHm", ShowHardDrivesOnDesktop = false, ShowExternalHardDrivesOnDesktop = false, ShowRemovableMediaOnDesktop = false, ShowMountedServersOnDesktop = false, CreateDesktop = false, SidebarWidth2 = 220 }
+"com.apple.AppleMultitouchTrackpad" = { Clicking = true, TrackpadThreeFingerVertSwipeGesture = 2, ActuationStrength = 0 }
+"com.apple.driver.AppleBluetoothMultitouch.trackpad" = { Clicking = true, TrackpadThreeFingerVertSwipeGesture = 2, ActuationStrength = 0 }
+"com.apple.TextInputMenu" = { visible = true }
+"com.apple.HIToolbox" = { AppleFnUsageType = 0 }
+"NSGlobalDomain" = { "com.apple.mouse.tapBehavior" = 1, NSAutomaticQuoteSubstitutionEnabled = false, NSAutomaticDashSubstitutionEnabled = false }

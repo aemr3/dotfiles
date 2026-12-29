@@ -6,7 +6,7 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 
-# Enable Homebrew
+# Enable Homebrew prefix (works with standalone mise brew: packages and full Homebrew)
 if [[ "$OSTYPE" == "darwin"* ]]; then
   OS="macos"
   export HOMEBREW_PATH="/opt/homebrew"
@@ -14,9 +14,15 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
   OS="linux"
   export HOMEBREW_PATH="/home/linuxbrew/.linuxbrew"
 fi
-export HOMEBREW_BUNDLE_FILE="$HOME/.config/brew/Brewfile"
 export HOMEBREW_CASK_OPTS="--appdir=/Applications"
-eval $($HOMEBREW_PATH/bin/brew shellenv)
+if [[ -x "$HOMEBREW_PATH/bin/brew" ]]; then
+  eval "$("$HOMEBREW_PATH/bin/brew" shellenv)"
+elif [[ -d "$HOMEBREW_PATH/bin" ]]; then
+  export PATH="$HOMEBREW_PATH/bin:$HOMEBREW_PATH/sbin:$PATH"
+fi
+
+# Ensure ~/.local/bin is on PATH before activating mise (default curl installer location)
+export PATH="$HOME/.local/bin:$PATH"
 
 # Activate oh-my-zsh
 if [[ -o interactive ]]; then
@@ -27,35 +33,8 @@ if [[ -o interactive ]]; then
   [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 fi
 
-# Load nvm
-export NVM_DIR="$HOME/.nvm"
-[ -s "$HOMEBREW_PATH/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PATH/opt/nvm/nvm.sh"
-[ -s "$HOMEBREW_PATH/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PATH/opt/nvm/etc/bash_completion.d/nvm"
-
-# Load pyenv
-export PYENV_ROOT="$HOME/.pyenv"
-if [[ -d $PYENV_ROOT ]]; then
-  [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init --no-rehash -)"
-fi
-
-# Load goenv
-if [[ -d "$HOME/.goenv" ]]; then
-  eval "$(goenv init -)"
-fi
-
-# Load rbenv
-if command -v rbenv &>/dev/null; then
-  eval "$(rbenv init - --no-rehash zsh)"
-fi
-
-# Load rustup and cargo
-export PATH="$HOMEBREW_PATH/opt/rustup/bin:$HOME/.cargo/bin:$PATH"
-
-# Install tmux tpm
-if [ ! -d "$HOME/.config/tmux/plugins/tpm" ]; then
-  git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
-fi
+# Include cargo-installed binaries if present
+[[ -d "$HOME/.cargo/bin" ]] && export PATH="$HOME/.cargo/bin:$PATH"
 
 # Pnpm setup
 export PNPM_HOME=~/.pnpm
@@ -64,12 +43,12 @@ export PATH=$PATH:~/.pnpm
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# Activate gcloud sdk
-if [ -f "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc" ]; then
-  . "$(brew --prefix)/share/google-cloud-sdk/path.zsh.inc"
+# Activate gcloud sdk completions if installed under Homebrew prefix
+if [ -f "$HOMEBREW_PATH/share/google-cloud-sdk/path.zsh.inc" ]; then
+  . "$HOMEBREW_PATH/share/google-cloud-sdk/path.zsh.inc"
 fi
-if [ -f "$(brew --prefix)/share/google-cloud-sdk/completion.zsh.inc" ]; then
-  . "$(brew --prefix)/share/google-cloud-sdk/completion.zsh.inc"
+if [ -f "$HOMEBREW_PATH/share/google-cloud-sdk/completion.zsh.inc" ]; then
+  . "$HOMEBREW_PATH/share/google-cloud-sdk/completion.zsh.inc"
 fi
 
 # Aliases
@@ -131,16 +110,10 @@ setopt hist_ignore_all_dups
 export HISTSIZE=999999999
 export SAVEHIST=$HISTSIZE
 
-# Set defaults for macos
-if [[ "$OS" == "macos" ]]; then
-  defaults write -g ApplePressAndHoldEnabled -bool false
-fi
-
 # Custom exports
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 export EDITOR=nvim
-export PATH=$HOME/.local/bin:$PATH
 export PATH=$HOME/.bun/bin:$PATH
 export PATH=${KREW_ROOT:-$HOME/.krew}/bin:$PATH
 export PATH=$PATH:$HOME/.docker/bin
@@ -163,3 +136,12 @@ export NODE_OPTIONS="--experimental-sqlite"
 bindkey -e
 bindkey '^[[1;3C' forward-word
 bindkey '^[[1;3D' backward-word
+
+# Load mise last so mise-managed tool paths take precedence over other PATH entries
+if command -v mise &>/dev/null; then
+  if [[ -o interactive ]]; then
+    eval "$(mise activate zsh)"
+  else
+    eval "$(mise activate zsh --shims)"
+  fi
+fi

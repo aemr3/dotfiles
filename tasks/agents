@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+#MISE description="Install CLI coding agents using their native self-updating installers"
+
+set -o errexit
+set -o nounset
+set -o pipefail
+
+export PATH="$HOME/.local/bin:$HOME/.opencode/bin:$PATH"
+
+# pi's installer reads from /dev/tty when attached; detach into a new session for non-interactive runs.
+without_tty() {
+  perl -MPOSIX -e 'POSIX::setsid() != -1 or die "setsid: $!\n"; exec @ARGV or die "exec: $!\n"' "$@"
+}
+
+if ! command -v claude &>/dev/null; then
+  echo "Installing Claude Code..."
+  curl -fsSL https://claude.ai/install.sh | bash
+fi
+
+if ! command -v codex &>/dev/null; then
+  echo "Installing Codex..."
+  curl -fsSL https://chatgpt.com/codex/install.sh | CODEX_NON_INTERACTIVE=1 sh
+fi
+
+if ! command -v opencode &>/dev/null; then
+  echo "Installing opencode..."
+  curl -fsSL https://opencode.ai/install | bash -s -- --no-modify-path
+fi
+
+if ! command -v pi &>/dev/null; then
+  if command -v node &>/dev/null; then
+    echo "Installing pi..."
+    curl -fsSL https://pi.dev/install.sh | without_tty sh
+  else
+    echo "Skipping pi: it needs Node.js 22.19 or newer on PATH." >&2
+  fi
+fi
+
+if ! command -v agy &>/dev/null; then
+  echo "Installing Antigravity CLI..."
+  agy_home=$(mktemp -d)
+  # Install into a temporary HOME so the installer does not mutate shell profiles.
+  curl -fsSL https://antigravity.google/cli/install.sh | HOME="$agy_home" bash
+  mkdir -p "$HOME/.local/bin"
+  mv "$agy_home/.local/bin/agy" "$HOME/.local/bin/agy"
+  rm -rf "$agy_home"
+fi

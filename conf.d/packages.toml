@@ -1,0 +1,77 @@
+[bootstrap.packages]
+# Cross-platform Homebrew formulae
+"brew:coreutils" = "latest"
+"brew:zsh" = "latest"
+"brew:gnu-sed" = "latest"
+"brew:composer" = "latest"
+"brew:socat" = "latest"
+"brew:watch" = "latest"
+"brew:wget" = "latest"
+"brew:btop" = "latest"
+"brew:htop" = "latest"
+"brew:nnn" = "latest"
+"brew:proxychains-ng" = "latest"
+"brew:nebula" = "latest"
+"brew:watchman" = "latest"
+"brew:wireguard-tools" = "latest"
+"brew:kubetail" = "latest"
+
+# Fonts (supported on macOS and Linux)
+"brew-cask:font-monaspace" = "latest"
+"brew-cask:font-jetbrains-mono-nerd-font" = "latest"
+"brew-cask:font-fira-code-nerd-font" = "latest"
+
+# macOS formulae
+"brew:cocoapods" = { version = "latest", os = "macos" }
+"brew:mactop" = { version = "latest", os = "macos" }
+"brew:pam-reattach" = { version = "latest", os = "macos" }
+"brew:xcodes" = { version = "latest", os = "macos" }
+"brew:mas" = { version = "latest", os = "macos" }
+
+# macOS GUI casks
+"brew-cask:1password" = { version = "latest", os = "macos" }
+"brew-cask:1password-cli" = { version = "latest", os = "macos" }
+"brew-cask:dropbox" = { version = "latest", os = "macos" }
+"brew-cask:orbstack" = { version = "latest", os = "macos" }
+"brew-cask:ghostty" = { version = "latest", os = "macos" }
+"brew-cask:maccy" = { version = "latest", os = "macos" }
+"brew-cask:realvnc-connect" = { version = "latest", os = "macos" }
+"brew-cask:android-studio" = { version = "latest", os = "macos" }
+"brew-cask:keepingyouawake" = { version = "latest", os = "macos" }
+"brew-cask:coconutbattery" = { version = "latest", os = "macos" }
+"brew-cask:the-unarchiver" = { version = "latest", os = "macos" }
+"brew-cask:tableplus" = { version = "latest", os = "macos" }
+"brew-cask:zen" = { version = "latest", os = "macos" }
+"brew-cask:zed" = { version = "latest", os = "macos" }
+"brew-cask:google-chrome" = { version = "latest", os = "macos" }
+"brew-cask:brave-browser" = { version = "latest", os = "macos" }
+"brew-cask:duckduckgo" = { version = "latest", os = "macos" }
+"brew-cask:tor-browser" = { version = "latest", os = "macos" }
+"brew-cask:transmission" = { version = "latest", os = "macos" }
+"brew-cask:vlc" = { version = "latest", os = "macos" }
+"brew-cask:blender" = { version = "latest", os = "macos" }
+"brew-cask:readdle-spark" = { version = "latest", os = "macos" }
+"brew-cask:protonvpn" = { version = "latest", os = "macos" }
+"brew-cask:proton-drive" = { version = "latest", os = "macos" }
+"brew-cask:tailscale-app" = { version = "latest", os = "macos" }
+"brew-cask:tunnelblick" = { version = "latest", os = "macos" }
+"brew-cask:rapidapi" = { version = "latest", os = "macos" }
+"brew-cask:ngrok" = { version = "latest", os = "macos" }
+"brew-cask:postman" = { version = "latest", os = "macos" }
+"brew-cask:charles" = { version = "latest", os = "macos" }
+"brew-cask:proxyman" = { version = "latest", os = "macos" }
+"brew-cask:tradingview" = { version = "latest", os = "macos" }
+"brew-cask:slack" = { version = "latest", os = "macos" }
+"brew-cask:discord" = { version = "latest", os = "macos" }
+"brew-cask:zoom" = { version = "latest", os = "macos" }
+"brew-cask:microsoft-teams" = { version = "latest", os = "macos" }
+"brew-cask:spotify" = { version = "latest", os = "macos" }
+"brew-cask:whatsapp" = { version = "latest", os = "macos" }
+"brew-cask:telegram" = { version = "latest", os = "macos" }
+
+# Mac App Store (requires signed-in Apple Account)
+"mas:497799835" = { version = "latest", os = "macos" }  # Xcode
+"mas:1451685025" = { version = "latest", os = "macos" } # WireGuard
+
+# Linux formulae
+"brew:bubblewrap" = { version = "latest", os = "linux" }

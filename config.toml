@@ -1,0 +1,64 @@
+[settings]
+dotfiles.root = "{{ mise_config_dir }}"
+idiomatic_version_file_enable_tools = ["node", "python", "go", "ruby", "terraform"]
+
+[bootstrap.user]
+login_shell = "{% if os() == 'macos' %}/bin/zsh{% else %}zsh{% endif %}"
+
+[tools]
+# Runtimes & package managers
+node = "lts"
+python = "latest"
+go = "latest"
+ruby = "latest"
+terraform = "latest"
+rust = "stable"
+bun = "latest"
+pnpm = "latest"
+uv = "latest"
+pipx = "latest"
+lua = "latest"
+
+# Dev & shell CLIs
+neovim = "latest"
+tree-sitter = "latest"
+tmux = "latest"
+cmake = "latest"
+jq = "latest"
+fd = "latest"
+fzf = "latest"
+ripgrep = "latest"
+ast-grep = "latest"
+just = "latest"
+task = "latest"
+gh = "latest"
+glab = "latest"
+lazygit = "latest"
+lazydocker = "latest"
+gitleaks = "latest"
+rclone = "latest"
+websocat = "latest"
+cargo-nextest = "latest"
+git-filter-repo = "latest"
+
+# Cloud, infra & Kubernetes CLIs
+awscli = "latest"
+eksctl = "latest"
+oci = "latest"
+kubectl = "latest"
+krew = "latest"
+k9s = "latest"
+helm = "latest"
+helmfile = "latest"
+cilium-cli = "latest"
+cmctl = "latest"
+supabase = "latest"
+temporal = "latest"
+coder = "latest"
+gcloud = "latest"
+azure = "latest"
+
+[tasks.bootstrap]
+description = "Run post-bootstrap macOS tweaks and install agent harnesses"
+depends = ["macos-post", "agents"]
+run = "true"

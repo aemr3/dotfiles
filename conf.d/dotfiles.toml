@@ -1,0 +1,5 @@
+[dotfile_groups.home]
+root = "home"
+target = "~"
+mode = "symlink-each"
+manifest = "git"

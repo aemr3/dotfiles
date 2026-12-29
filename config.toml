@@ -39,6 +39,7 @@ gitleaks = "latest"
 rclone = "latest"
 websocat = "latest"
 cargo-nextest = "latest"
+golangci-lint = "latest"
 git-filter-repo = "latest"
 
 # Cloud, infra & Kubernetes CLIs

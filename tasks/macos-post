@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 #MISE description="Apply macOS Dock apps, host-scoped trackpad settings, and keyboard dim timer"
+#MISE raw=true
 
 set -o errexit
 set -o nounset
@@ -46,6 +47,10 @@ defaults -currentHost write NSGlobalDomain com.apple.mouse.tapBehavior -int 1
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
 brightness="/var/root/Library/Preferences/com.apple.CoreBrightness.plist"
-sudo defaults write "$brightness" "Keyboard Dim Time" -int 300
-sudo defaults write "$brightness" KeyboardBacklight -dict-add KeyboardBacklightIdleDimTime -int 300
-sudo killall corebrightnessd 2>/dev/null || true
+if [ -t 0 ] || sudo -n true 2>/dev/null; then
+  sudo defaults write "$brightness" "Keyboard Dim Time" -int 300
+  sudo defaults write "$brightness" KeyboardBacklight -dict-add KeyboardBacklightIdleDimTime -int 300
+  sudo killall corebrightnessd 2>/dev/null || true
+else
+  echo "Skipping CoreBrightness dim timer: no interactive TTY for sudo." >&2
+fi
